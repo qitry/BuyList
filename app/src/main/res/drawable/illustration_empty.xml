@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="160dp"
+    android:viewportWidth="200"
+    android:viewportHeight="160">
+
+    <!-- 地面阴影 -->
+    <path
+        android:fillColor="@color/illustration_ground"
+        android:pathData="M28,140a72,12 0 1 0 144,0a72,12 0 1 0 -144,0z" />
+
+    <!-- 后面的清单纸张 -->
+    <group android:pivotX="122" android:pivotY="86">
+        <path
+            android:fillColor="@color/illustration_bag"
+            android:pathData="M92,26h60a10,10 0 0 1 10,10v92a10,10 0 0 1 -10,10H92a10,10 0 0 1 -10,-10V36a10,10 0 0 1 10,-10z" />
+        <path
+            android:fillColor="@color/illustration_handle"
+            android:pathData="M96,46h44v4H96zM96,58h44v4H96z" />
+        <path
+            android:fillColor="@color/illustration_leaf"
+            android:pathData="M96,74h30v4H96zM96,86h30v4H96zM96,98h30v4H96z" />
+        <path
+            android:fillColor="@color/illustration_accent"
+            android:pathData="M96,116h26v4H96z" />
+    </group>
+
+    <!-- 前面的购物袋 -->
+    <path
+        android:fillColor="@color/illustration_handle"
+        android:pathData="M62,78V70a16,16 0 0 1 32,0v8h-6v-8a10,10 0 0 0 -20,0v8z" />
+    <path
+        android:fillColor="@color/illustration_ground"
+        android:pathData="M40,76h76l8,62a10,10 0 0 1 -10,11H42a10,10 0 0 1 -10,-11z" />
+    <path
+        android:fillColor="@color/illustration_bag"
+        android:pathData="M44,80h68l7,56a8,8 0 0 1 -8,9H45a8,8 0 0 1 -8,-9z" />
+
+    <!-- 袋上的完成标记 -->
+    <path
+        android:fillColor="@color/illustration_badge"
+        android:pathData="M78,106a18,18 0 1 0 36,0a18,18 0 1 0 -36,0z" />
+    <path
+        android:fillColor="@color/illustration_bag"
+        android:pathData="M88,106l6,6l13,-13l-2,-2l-11,11l-4,-4z" />
+
+    <!-- 小叶子装饰 -->
+    <path
+        android:fillColor="@color/illustration_leaf"
+        android:pathData="M150,112c14,-2 22,-12 20,-24c-12,0 -22,8 -20,24z" />
+    <path
+        android:fillColor="@color/illustration_leaf"
+        android:pathData="M148,120c-10,-8 -10,-20 -2,-28c10,8 10,20 2,28z" />
+</vector>

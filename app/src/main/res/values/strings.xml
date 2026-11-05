@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">购物清单</string>
+
+    <!-- 通用 -->
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="edit">编辑</string>
+    <string name="confirm">确定</string>
+    <string name="optional">（可选）</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+
+    <!-- 状态 -->
+    <string name="status_active">进行中</string>
+    <string name="status_done">已完成</string>
+    <string name="status_abandoned">已放弃</string>
+    <string name="status_pending">待购买</string>
+    <string name="status_all">全部</string>
+
+    <!-- 主界面 -->
+    <string name="main_subtitle">把要买的，一件件记下来</string>
+    <string name="new_list">新建清单</string>
+    <string name="empty_list_title">还没有购物清单</string>
+    <string name="empty_list_desc">点右下角的按钮，写下第一份要买的东西吧</string>
+    <string name="filter_hint">按状态筛选</string>
+    <string name="list_title_hint">清单名称</string>
+    <string name="list_note_hint">给这份清单写点备注</string>
+    <string name="dialog_new_list">新建购物清单</string>
+    <string name="dialog_edit_list">编辑清单</string>
+    <string name="dialog_delete_list">删除这份清单？</string>
+    <string name="delete_list_msg">清单里的物品和付款截图也会一起删除，且无法恢复。</string>
+    <string name="list_progress">已完成 %1$d / %2$d 项</string>
+    <string name="list_item_count">%1$d 项</string>
+    <string name="list_receipt_count">%1$d 张截图</string>
+    <string name="list_updated">更新于 %1$s</string>
+    <string name="toast_title_required">请先填写清单名称</string>
+    <string name="toast_list_saved">已保存</string>
+
+    <!-- 详情 -->
+    <string name="detail_items">物品</string>
+    <string name="detail_receipts">付款截图</string>
+    <string name="add_item">添加物品</string>
+    <string name="dialog_new_item">添加物品</string>
+    <string name="dialog_edit_item">编辑物品</string>
+    <string name="item_name_hint">要买什么</string>
+    <string name="item_quantity_hint">买多少（如 2 斤、1 箱）</string>
+    <string name="item_note_hint">备注（品牌、预算、哪家店…）</string>
+    <string name="toast_item_name_required">请填写物品名称</string>
+    <string name="empty_items">还没有物品，点「添加物品」开始吧</string>
+    <string name="empty_receipts">还没有付款截图，点「添加截图」上传</string>
+    <string name="add_receipt">添加截图</string>
+    <string name="pick_receipt">选择付款截图</string>
+    <string name="receipts_summary">%1$d 张付款截图</string>
+    <string name="delete_receipt">删除这张截图？</string>
+    <string name="receipt_saved">已添加 %1$d 张截图</string>
+    <string name="receipt_failed">有图片读取失败，已跳过</string>
+    <string name="toast_item_deleted">已删除物品</string>
+    <string name="dialog_delete_item">删除这个物品？</string>
+    <string name="delete_item_msg">删除后无法恢复。</string>
+    <string name="delete_receipt_msg">删除后这张付款截图将无法找回。</string>
+
+    <!-- 状态对话框 -->
+    <string name="mark_list_done">完成这份清单</string>
+    <string name="mark_list_abandoned">放弃这份清单</string>
+    <string name="mark_item_done">标记物品为已完成</string>
+    <string name="mark_item_abandoned">标记物品为已放弃</string>
+    <string name="reason_done_hint">完成原因 / 小结（可选）</string>
+    <string name="reason_abandoned_hint">放弃原因（可选，比如太贵、没货、不需要了）</string>
+    <string name="reason_label">原因%s</string>
+    <string name="restore">恢复为进行中</string>
+    <string name="restore_item">恢复为待购买</string>
+    <string name="menu_mark_done">标记已完成</string>
+    <string name="menu_mark_abandoned">标记已放弃</string>
+    <string name="menu_restore">恢复为进行中</string>
+    <string name="menu_edit_list">编辑清单</string>
+    <string name="menu_delete_list">删除清单</string>
+    <string name="reason_display">原因：%1$s</string>
+
+    <!-- 截图查看 -->
+    <string name="receipt_viewer">付款截图</string>
+    <string name="receipt_delete">删除</string>
+    <string name="receipt_load_failed">图片无法读取</string>
+
+    <!-- 描述 -->
+    <string name="cd_add">新建</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_more">更多操作</string>
+    <string name="cd_status">状态</string>
+    <string name="cd_receipt">付款截图</string>
+    <string name="cd_illustration">空状态插画</string>
+</resources>
