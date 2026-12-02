@@ -149,8 +149,9 @@ public class ListDetailActivity extends AppCompatActivity {
                 receiptAdapter.submit(receipts);
                 tvEmptyItems.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
                 tvEmptyReceipts.setVisibility(receipts.isEmpty() ? View.VISIBLE : View.GONE);
-                tvReceiptSummary.setText(getString(
-                        R.string.receipts_count_short, receipts.size()));
+                tvReceiptSummary.setText(receipts.isEmpty()
+                        ? ""
+                        : getString(R.string.receipts_count_short, receipts.size()));
             });
         });
     }
