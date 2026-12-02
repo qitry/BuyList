@@ -1,8 +1,6 @@
 package com.qitry.buylist.ui;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.TextView;
 
@@ -23,22 +21,19 @@ public final class StatusUi {
         int fg;
         if (Status.isDone(status)) {
             label = R.string.status_done;
-            bg = R.color.status_done_bg;
+            bg = R.drawable.bg_badge_done;
             fg = R.color.status_done;
         } else if (Status.isAbandoned(status)) {
             label = R.string.status_abandoned;
-            bg = R.color.status_abandoned_bg;
+            bg = R.drawable.bg_badge_abandoned;
             fg = R.color.status_abandoned;
         } else {
             label = isList ? R.string.status_active : R.string.status_pending;
-            bg = R.color.status_active_bg;
+            bg = R.drawable.bg_badge_active;
             fg = R.color.status_active;
         }
         badge.setText(label);
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(ContextCompat.getColor(context, bg));
-        d.setCornerRadius(999f);
-        badge.setBackground(d);
+        badge.setBackgroundResource(bg);
         badge.setTextColor(ContextCompat.getColor(context, fg));
         badge.setVisibility(View.VISIBLE);
     }
@@ -46,17 +41,5 @@ public final class StatusUi {
     /** 非完成/放弃状态的名字变为淡一些，突出「已办结」的视觉 */
     public static float nameAlpha(String status) {
         return Status.isAbandoned(status) ? 0.55f : 1f;
-    }
-
-    public static int strikeThrough(String status) {
-        return Status.isAbandoned(status) ? 3 : 0;
-    }
-
-    public static int tagTextColor(Context context) {
-        return ContextCompat.getColor(context, R.color.text_secondary);
-    }
-
-    public static int transparent() {
-        return Color.TRANSPARENT;
     }
 }

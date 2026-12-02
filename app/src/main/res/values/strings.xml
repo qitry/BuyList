@@ -9,8 +9,6 @@
     <string name="edit">编辑</string>
     <string name="confirm">确定</string>
     <string name="optional">（可选）</string>
-    <string name="yes">是</string>
-    <string name="no">否</string>
 
     <!-- 状态 -->
     <string name="status_active">进行中</string>
@@ -24,7 +22,6 @@
     <string name="new_list">新建清单</string>
     <string name="empty_list_title">还没有购物清单</string>
     <string name="empty_list_desc">点右下角的按钮，写下第一份要买的东西吧</string>
-    <string name="filter_hint">按状态筛选</string>
     <string name="list_title_hint">清单名称</string>
     <string name="list_note_hint">给这份清单写点备注</string>
     <string name="dialog_new_list">新建购物清单</string>
@@ -32,11 +29,9 @@
     <string name="dialog_delete_list">删除这份清单？</string>
     <string name="delete_list_msg">清单里的物品和付款截图也会一起删除，且无法恢复。</string>
     <string name="list_progress">已完成 %1$d / %2$d 项</string>
-    <string name="list_item_count">%1$d 项</string>
     <string name="list_receipt_count">%1$d 张截图</string>
     <string name="list_updated">更新于 %1$s</string>
     <string name="toast_title_required">请先填写清单名称</string>
-    <string name="toast_list_saved">已保存</string>
 
     <!-- 详情 -->
     <string name="detail_items">物品</string>
@@ -48,15 +43,15 @@
     <string name="item_quantity_hint">买多少（如 2 斤、1 箱）</string>
     <string name="item_note_hint">备注（品牌、预算、哪家店…）</string>
     <string name="toast_item_name_required">请填写物品名称</string>
-    <string name="empty_items">还没有物品，点「添加物品」开始吧</string>
-    <string name="empty_receipts">还没有付款截图，点「添加截图」上传</string>
+    <string name="empty_items_title">还没有物品</string>
+    <string name="empty_items_desc">点右上角「添加物品」开始记录</string>
+    <string name="empty_receipts_title">还没有付款截图</string>
+    <string name="empty_receipts_desc">点右上角「添加截图」上传</string>
     <string name="add_receipt">添加截图</string>
-    <string name="pick_receipt">选择付款截图</string>
-    <string name="receipts_summary">%1$d 张付款截图</string>
+    <string name="receipts_count_short">%1$d 张</string>
     <string name="delete_receipt">删除这张截图？</string>
     <string name="receipt_saved">已添加 %1$d 张截图</string>
     <string name="receipt_failed">有图片读取失败，已跳过</string>
-    <string name="toast_item_deleted">已删除物品</string>
     <string name="dialog_delete_item">删除这个物品？</string>
     <string name="delete_item_msg">删除后无法恢复。</string>
     <string name="delete_receipt_msg">删除后这张付款截图将无法找回。</string>
@@ -73,7 +68,6 @@
     <string name="restore_item">恢复为待购买</string>
     <string name="menu_mark_done">标记已完成</string>
     <string name="menu_mark_abandoned">标记已放弃</string>
-    <string name="menu_restore">恢复为进行中</string>
     <string name="menu_edit_list">编辑清单</string>
     <string name="menu_delete_list">删除清单</string>
     <string name="reason_display">原因：%1$s</string>
@@ -82,6 +76,22 @@
     <string name="receipt_viewer">付款截图</string>
     <string name="receipt_delete">删除</string>
     <string name="receipt_load_failed">图片无法读取</string>
+
+    <!-- 默认清单标题 -->
+    <string name="default_list_title">%1$s %2$s %3$s</string>
+    <string-array name="weekdays">
+        <item>周日</item>
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+    </string-array>
+    <string name="period_morning">上午</string>
+    <string name="period_noon">中午</string>
+    <string name="period_afternoon">下午</string>
+    <string name="period_evening">晚上</string>
 
     <!-- 描述 -->
     <string name="cd_add">新建</string>

@@ -4,7 +4,7 @@
 
 ## 功能
 
-- **清单**：新建 / 编辑 / 删除购物清单，可写名称与备注；按「全部 / 进行中 / 已完成 / 已放弃」筛选。
+- **清单**：新建 / 编辑 / 删除购物清单，可写名称与备注；新建时默认用「2026年12月02日 周三 下午」格式的时间命名；按「全部 / 进行中 / 已完成 / 已放弃」筛选。
 - **物品**：每个清单内添加要买的东西，记录名称、数量、备注；可编辑、删除。
 - **付款截图**：通过系统文件选择器一次选择多张图片，复制进应用私有目录保存；缩略图网格展示，点击可全屏查看、可删除。清单级截图即可，不强制关联某一条物品。
 - **状态**：清单与每个物品都可以**单独**标记「已完成 / 已放弃」，并可填写可选原因；也支持恢复为进行中。清单卡片会显示 `已完成 / 总数` 的进度。
@@ -34,14 +34,14 @@
 ```
 app/src/main/
 ├── java/com/qitry/buylist/
-│   ├── data/    DbHelper / Repository / 实体类
-│   ├── util/    图片存储与异步加载、日期与状态工具
-│   └── ui/      MainActivity、ListDetailActivity、ReceiptViewerActivity、Adapter、对话框
+│   ├── data/    DbHelper / Repository / 实体类 / Status
+│   ├── util/    图片存储与异步加载、日期与状态工具、正方形缩略图容器
+│   └── ui/      MainActivity、ListDetailActivity、ReceiptViewerActivity、Dialogs、StatusUi
 └── res/
     ├── layout/  纯 XML 布局
-    ├── drawable/ 矢量图标与圆角背景
-    ├── values/   颜色、主题、字符串
-    └── menu/
+    ├── drawable/ 矢量图标、圆角背景与空状态插画
+    ├── mipmap-anydpi-v26/ 自适应应用图标
+    └── values/   颜色、主题、尺寸、字符串
 ```
 
 ## 技术选型
@@ -53,3 +53,7 @@ app/src/main/
 | 数据库 | SQLite（SQLiteOpenHelper，外键 + 事务） |
 | 图片 | SAF `OpenMultipleDocuments` 选图，复制到 `files/receipts/`，采样加载 |
 | 构建 | Gradle 8.9 + AGP 8.7.3，GitHub Actions 云端出包 |
+
+## 第三方资源
+
+- 应用图标图形来自 [Material Symbols](https://fonts.google.com/icons) 的 `shopping_bag`（Rounded，filled），由 Google 提供，遵循 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)。

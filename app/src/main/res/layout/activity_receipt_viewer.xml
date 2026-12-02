@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black"
@@ -16,7 +17,8 @@
         android:id="@+id/progress"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_gravity="center" />
+        android:layout_gravity="center"
+        android:indeterminateTint="@android:color/white" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,13 +26,13 @@
         android:layout_gravity="top"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="8dp"
+        android:padding="@dimen/space_8"
         android:background="@color/scrim">
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_back"
             android:tint="@android:color/white"
@@ -40,17 +42,23 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginStart="@dimen/space_4"
             android:text="@string/receipt_viewer"
             android:textColor="@android:color/white"
             android:textSize="16sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
-            style="@style/Widget.BuyList.Button.Tonal"
+            style="@style/Widget.BuyList.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
             android:text="@string/receipt_delete"
-            android:textSize="13sp" />
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_delete"
+            app:iconSize="18dp"
+            app:iconTint="@android:color/white"
+            app:iconGravity="start" />
     </LinearLayout>
 
 </FrameLayout>

@@ -6,6 +6,26 @@
     <dimen name="space_16">16dp</dimen>
     <dimen name="space_20">20dp</dimen>
     <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+
+    <dimen name="page_margin">16dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="section_gap">24dp</dimen>
+    <dimen name="item_gap">12dp</dimen>
+
     <dimen name="card_radius">16dp</dimen>
+    <dimen name="input_radius">12dp</dimen>
+    <dimen name="button_radius">12dp</dimen>
     <dimen name="sheet_radius">20dp</dimen>
+
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_height_compact">44dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="icon_size_inline">18dp</dimen>
+
+    <dimen name="fab_height">56dp</dimen>
+    <dimen name="fab_radius">28dp</dimen>
+    <dimen name="fab_margin">20dp</dimen>
+    <dimen name="fab_list_padding">96dp</dimen>
 </resources>

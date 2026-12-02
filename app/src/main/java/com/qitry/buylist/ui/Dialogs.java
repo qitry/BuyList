@@ -13,6 +13,7 @@ import com.qitry.buylist.R;
 import com.qitry.buylist.data.ShopItem;
 import com.qitry.buylist.data.ShopList;
 import com.qitry.buylist.data.Status;
+import com.qitry.buylist.util.DateUtils;
 
 /** 所有编辑 / 状态 / 确认对话框的统一入口，避免 Activity 里堆重复代码 */
 public final class Dialogs {
@@ -57,6 +58,10 @@ public final class Dialogs {
             etTitle.setText(existing.title);
             etTitle.setSelection(etTitle.length());
             etNote.setText(existing.note);
+        } else {
+            String defaultTitle = DateUtils.defaultListTitle(context);
+            etTitle.setText(defaultTitle);
+            etTitle.setSelection(defaultTitle.length());
         }
         int titleRes = existing == null ? R.string.dialog_new_list : R.string.dialog_edit_list;
         AlertDialog dialog = new AlertDialog.Builder(context)
@@ -141,13 +146,25 @@ public final class Dialogs {
                 .show();
     }
 
-    /** 通用确认框 */
+    /** 通用确认框，destructive 为 true 时确认按钮使用危险色 */
     public static void confirm(Context context, int titleRes, int msgRes, Action action) {
-        new AlertDialog.Builder(context)
+        confirm(context, titleRes, msgRes, false, action);
+    }
+
+    public static void confirm(Context context, int titleRes, int msgRes,
+                               boolean destructive, Action action) {
+        AlertDialog dialog = new AlertDialog.Builder(context)
                 .setTitle(titleRes)
                 .setMessage(msgRes)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.confirm, (d, w) -> action.run())
-                .show();
+                .create();
+        dialog.setOnShowListener(d -> {
+            if (destructive) {
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                        .setTextColor(context.getColor(R.color.danger));
+            }
+        });
+        dialog.show();
     }
 }

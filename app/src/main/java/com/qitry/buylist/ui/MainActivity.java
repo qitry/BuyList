@@ -165,7 +165,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void deleteList(ShopList list) {
-        Dialogs.confirm(this, R.string.dialog_delete_list, R.string.delete_list_msg, () ->
+        Dialogs.confirm(this, R.string.dialog_delete_list, R.string.delete_list_msg, true, () ->
                 AppExecutors.disk(() -> {
                     List<String> files = repo.deleteList(list.id);
                     for (String f : files) {

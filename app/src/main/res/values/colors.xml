@@ -3,6 +3,7 @@
     <color name="primary">#4F6B5D</color>
     <color name="primary_variant">#3B5347</color>
     <color name="primary_container">#DCE7DF</color>
+    <color name="on_primary">#FFFFFF</color>
     <color name="on_primary_container">#25372E</color>
     <color name="accent">#B4876A</color>
 
@@ -16,14 +17,16 @@
     <color name="background">#F6F5F1</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_alt">#EFEEE9</color>
-    <color name="outline">#DAD8D1</color>
+    <color name="outline">#CFCCC3</color>
     <color name="text_primary">#262B28</color>
     <color name="text_secondary">#6B716D</color>
-    <color name="text_hint">#9AA09B</color>
+    <color name="text_hint">#7F8680</color>
     <color name="divider">#EAE8E2</color>
     <color name="danger">#A45C55</color>
     <color name="chip_track">#EEEDE8</color>
+    <color name="ripple">#1F4F6B5D</color>
     <color name="scrim">#66000000</color>
+    <color name="scrim_strong">#99000000</color>
     <bool name="is_dark">false</bool>
     <bool name="window_light_status_bar">true</bool>
 

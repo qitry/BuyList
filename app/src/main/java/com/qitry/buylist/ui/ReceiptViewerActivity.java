@@ -1,6 +1,7 @@
 package com.qitry.buylist.ui;
 
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -8,6 +9,7 @@ import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.WindowCompat;
 
 import com.qitry.buylist.R;
 import com.qitry.buylist.data.Receipt;
@@ -29,6 +31,13 @@ public class ReceiptViewerActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_receipt_viewer);
+
+        getWindow().setStatusBarColor(Color.BLACK);
+        getWindow().setNavigationBarColor(Color.BLACK);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightNavigationBars(false);
 
         repo = new Repository(this);
         ivFull = findViewById(R.id.ivFull);
@@ -90,8 +99,23 @@ public class ReceiptViewerActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        getWindow().setStatusBarColor(getColor(R.color.background));
+        getWindow().setNavigationBarColor(getColor(R.color.background));
+        boolean light = getResources().getBoolean(R.bool.window_light_status_bar);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightStatusBars(light);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightNavigationBars(light);
+    }
+
     private void confirmDelete() {
-        Dialogs.confirm(this, R.string.delete_receipt, R.string.delete_receipt_msg, () ->
+        if (receipt == null) {
+            return;
+        }
+        Dialogs.confirm(this, R.string.delete_receipt, R.string.delete_receipt_msg, true, () ->
                 AppExecutors.disk(() -> {
                     String fileName = repo.deleteReceipt(receipt.id);
                     if (fileName != null) {

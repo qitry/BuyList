@@ -46,11 +46,12 @@ public class ListDetailActivity extends AppCompatActivity {
     private TextView tvProgress;
     private TextView tvNote;
     private TextView tvReason;
+    private View statusActions;
     private View btnMarkDone;
     private View btnMarkAbandoned;
     private View btnRestoreList;
-    private TextView tvEmptyItems;
-    private TextView tvEmptyReceipts;
+    private View tvEmptyItems;
+    private View tvEmptyReceipts;
     private TextView tvReceiptSummary;
 
     private ItemAdapter itemAdapter;
@@ -93,6 +94,7 @@ public class ListDetailActivity extends AppCompatActivity {
         tvProgress = findViewById(R.id.tvProgress);
         tvNote = findViewById(R.id.tvNote);
         tvReason = findViewById(R.id.tvReason);
+        statusActions = findViewById(R.id.statusActions);
         btnMarkDone = findViewById(R.id.btnMarkDone);
         btnMarkAbandoned = findViewById(R.id.btnMarkAbandoned);
         btnRestoreList = findViewById(R.id.btnRestoreList);
@@ -148,7 +150,7 @@ public class ListDetailActivity extends AppCompatActivity {
                 tvEmptyItems.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
                 tvEmptyReceipts.setVisibility(receipts.isEmpty() ? View.VISIBLE : View.GONE);
                 tvReceiptSummary.setText(getString(
-                        R.string.receipts_summary, receipts.size()));
+                        R.string.receipts_count_short, receipts.size()));
             });
         });
     }
@@ -182,8 +184,7 @@ public class ListDetailActivity extends AppCompatActivity {
         }
 
         boolean active = Status.isActive(list.status);
-        btnMarkDone.setVisibility(active ? View.VISIBLE : View.GONE);
-        btnMarkAbandoned.setVisibility(active ? View.VISIBLE : View.GONE);
+        statusActions.setVisibility(active ? View.VISIBLE : View.GONE);
         btnRestoreList.setVisibility(active ? View.GONE : View.VISIBLE);
     }
 
@@ -232,7 +233,7 @@ public class ListDetailActivity extends AppCompatActivity {
     }
 
     private void deleteThisList() {
-        Dialogs.confirm(this, R.string.dialog_delete_list, R.string.delete_list_msg, () ->
+        Dialogs.confirm(this, R.string.dialog_delete_list, R.string.delete_list_msg, true, () ->
                 AppExecutors.disk(() -> {
                     List<String> files = repo.deleteList(listId);
                     for (String f : files) {
@@ -279,7 +280,7 @@ public class ListDetailActivity extends AppCompatActivity {
                         runWrite(() -> repo.updateItemStatus(item.id, Status.PENDING, ""));
                     } else if (which == deleteIndex) {
                         Dialogs.confirm(this, R.string.dialog_delete_item,
-                                R.string.delete_item_msg,
+                                R.string.delete_item_msg, true,
                                 () -> runWrite(() -> repo.deleteItem(item.id)));
                     }
                 })
@@ -337,7 +338,7 @@ public class ListDetailActivity extends AppCompatActivity {
     }
 
     private void removeReceipt(Receipt receipt) {
-        Dialogs.confirm(this, R.string.delete_receipt, R.string.delete_receipt_msg, () ->
+        Dialogs.confirm(this, R.string.delete_receipt, R.string.delete_receipt_msg, true, () ->
                 AppExecutors.disk(() -> {
                     String fileName = repo.deleteReceipt(receipt.id);
                     if (fileName != null) {
@@ -407,7 +408,7 @@ public class ListDetailActivity extends AppCompatActivity {
 
             StatusUi.apply(ListDetailActivity.this, h.tvBadge, item.status, false);
             boolean done = Status.isDone(item.status);
-            h.btnToggleDone.setBackgroundResource(done
+            h.checkboxVisual.setBackgroundResource(done
                     ? R.drawable.bg_checkbox_checked : R.drawable.bg_checkbox);
             h.ivCheck.setVisibility(done ? View.VISIBLE : View.GONE);
 
@@ -429,6 +430,7 @@ public class ListDetailActivity extends AppCompatActivity {
             final TextView tvBadge;
             final ImageView ivCheck;
             final View btnToggleDone;
+            final View checkboxVisual;
             final ImageButton btnMore;
 
             VH(View v) {
@@ -440,6 +442,7 @@ public class ListDetailActivity extends AppCompatActivity {
                 tvBadge = v.findViewById(R.id.tvStatusBadge);
                 ivCheck = v.findViewById(R.id.ivCheck);
                 btnToggleDone = v.findViewById(R.id.btnToggleDone);
+                checkboxVisual = v.findViewById(R.id.checkboxVisual);
                 btnMore = v.findViewById(R.id.btnItemMore);
             }
         }
@@ -478,7 +481,7 @@ public class ListDetailActivity extends AppCompatActivity {
 
         class VH extends RecyclerView.ViewHolder {
             final ImageView iv;
-            final ImageButton btnRemove;
+            final View btnRemove;
 
             VH(View v) {
                 super(v);

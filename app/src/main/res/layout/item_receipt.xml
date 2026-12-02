@@ -1,27 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="96dp"
-    android:layout_height="96dp"
-    android:layout_marginEnd="8dp"
-    android:layout_marginBottom="8dp">
+<com.qitry.buylist.util.SquareFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_4"
+    android:background="@drawable/bg_receipt_placeholder"
+    android:clipToOutline="true">
 
     <ImageView
         android:id="@+id/ivReceipt"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:background="@drawable/bg_receipt_placeholder"
         android:contentDescription="@string/cd_receipt" />
 
-    <ImageButton
+    <FrameLayout
         android:id="@+id/btnRemoveReceipt"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
         android:layout_gravity="top|end"
-        android:layout_margin="4dp"
-        android:background="@drawable/bg_icon_circle"
-        android:src="@drawable/ic_close"
-        android:tint="@color/text_primary"
-        android:contentDescription="@string/delete" />
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true">
 
-</FrameLayout>
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_receipt_remove"
+            android:padding="6dp"
+            android:src="@drawable/ic_close"
+            android:tint="@android:color/white"
+            android:contentDescription="@string/delete" />
+    </FrameLayout>
+
+</com.qitry.buylist.util.SquareFrameLayout>

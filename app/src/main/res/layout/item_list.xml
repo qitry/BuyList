@@ -3,11 +3,10 @@
     android:id="@+id/cardRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
+    android:layout_marginBottom="@dimen/item_gap"
     android:background="@drawable/bg_card"
-    android:elevation="1dp"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/card_padding">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,7 +28,7 @@
             android:id="@+id/tvStatusBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/space_8"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:paddingTop="4dp"
@@ -43,7 +42,7 @@
         android:id="@+id/tvNote"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="@dimen/space_8"
         android:maxLines="2"
         android:ellipsize="end"
         style="@style/Text.Body"
@@ -54,7 +53,7 @@
         android:id="@+id/tvReason"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="@dimen/space_8"
         android:maxLines="2"
         android:ellipsize="end"
         style="@style/Text.Caption" />
@@ -62,7 +61,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="@dimen/space_12"
         android:orientation="horizontal"
         android:gravity="center_vertical">
 
@@ -82,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_image"
-            android:drawablePadding="4dp"
+            android:drawablePadding="@dimen/space_4"
             android:drawableTint="@color/text_hint"
             style="@style/Text.Caption" />
 
@@ -90,7 +89,7 @@
             android:id="@+id/tvUpdated"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/space_12"
             style="@style/Text.Caption" />
     </LinearLayout>
 

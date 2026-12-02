@@ -2,10 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
+    android:layout_marginBottom="@dimen/space_8"
     android:background="@drawable/bg_card"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="@dimen/card_padding">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,25 +13,33 @@
         android:orientation="horizontal"
         android:gravity="center_vertical">
 
-        <!-- 点击圆圈直接切换完成状态 -->
+        <!-- 48dp 触摸区域，内部 30dp 圆圈用于视觉 -->
         <FrameLayout
             android:id="@+id/btnToggleDone"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_marginEnd="12dp"
-            android:background="@drawable/bg_checkbox"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginEnd="@dimen/space_4"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true">
 
-            <ImageView
-                android:id="@+id/ivCheck"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+            <FrameLayout
+                android:id="@+id/checkboxVisual"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_check"
-                android:tint="@color/status_done"
-                android:visibility="gone"
-                android:contentDescription="@string/cd_status" />
+                android:background="@drawable/bg_checkbox">
+
+                <ImageView
+                    android:id="@+id/ivCheck"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_check"
+                    android:tint="@color/status_done"
+                    android:visibility="gone"
+                    android:contentDescription="@string/cd_status" />
+            </FrameLayout>
         </FrameLayout>
 
         <LinearLayout
@@ -52,14 +60,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                style="@style/Text.Caption" />
+                style="@style/Text.Caption"
+                android:textSize="13sp" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvStatusBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/space_8"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:paddingTop="3dp"
@@ -70,8 +79,8 @@
 
         <ImageButton
             android:id="@+id/btnItemMore"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_more"
             android:tint="@color/text_secondary"
@@ -82,16 +91,16 @@
         android:id="@+id/tvNote"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="42dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="@dimen/space_4"
         style="@style/Text.Caption" />
 
     <TextView
         android:id="@+id/tvReason"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="42dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="@dimen/space_4"
         style="@style/Text.Caption" />
 
 </LinearLayout>
