@@ -80,7 +80,7 @@
             android:id="@+id/tvReceiptCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawableStart="@drawable/ic_image"
+            android:drawableStart="@drawable/ic_image_small"
             android:drawablePadding="@dimen/space_4"
             android:drawableTint="@color/text_hint"
             style="@style/Text.Caption" />
